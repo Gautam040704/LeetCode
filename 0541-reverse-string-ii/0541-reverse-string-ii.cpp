@@ -1,18 +1,15 @@
 class Solution {
 public:
-    string reverseStr(string s, int k) {
-        int st=0;
-        while(st<k){
-            if(2*k<s.size()){
-                swap(s[st],s[k-1]);
-                swap(s[2*k],s[2*k+1]);
+    string reverseStr(string s1, int k) {
+       for (int i = 0; i<s1.size(); i += 2*k) {
+            int s = i;
+            int e = min(s + k - 1, (int)s1.size()-1);
+            while (s < e) {
+                swap(s1[s], s1[e]);
+                s++;
+                e--;
             }
-            else{
-                swap(s[st],s[k-1]);
-            }
-            st++;
-            k--;
         }
-        return s;
+        return s1;
     }
 };
