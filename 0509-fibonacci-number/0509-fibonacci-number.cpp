@@ -1,10 +1,14 @@
 class Solution {
+private:
+    int fibb(int n){
+        if(n==0)
+            return 0;
+        if(n==1)
+            return 1;
+        return fibb(n-1)+fibb(n-2);
+    }
 public:
     int fib(int n) {
-        if(n==0)
-        return 0;
-    if(n==1)
-        return 1;
-    return fib(n-1)+fib(n-2);
+        return fibb(n);
     }
 };
