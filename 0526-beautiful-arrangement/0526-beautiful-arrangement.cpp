@@ -1,22 +1,22 @@
+// By lovellp
+// Time: 6ms
 class Solution {
 public:
-    void solve(int &n,vector<int> &output,int &ans,int index){
-        if(index==n+1){
-            ans++;
-            return;
-        }
-        for(int i=1;i<=n;++i){
-            if(output[i]==0 && (index%i==0 || i%index==0)){
-                output[i]=index;
-                solve(n,output,ans,index+1);
-                output[i]=0;
+    int countArrangement(int N) {
+        vector<int> vs;
+        for (int i=0; i<N; ++i) vs.push_back(i+1);
+        return counts(N, vs);
+    }
+    int counts(int n, vector<int>& vs) {
+        if (n <= 0) return 1;
+        int ans = 0;
+        for (int i=0; i<n; ++i) {
+            if (vs[i]%n==0 || n%vs[i]==0) {
+                swap(vs[i], vs[n-1]);
+                ans += counts(n-1, vs);
+                swap(vs[i], vs[n-1]);
             }
         }
-    }
-    int countArrangement(int n) {
-        vector<int> output(n+1);
-        int ans=0;
-        solve(n,output,ans,1);
         return ans;
     }
 };
