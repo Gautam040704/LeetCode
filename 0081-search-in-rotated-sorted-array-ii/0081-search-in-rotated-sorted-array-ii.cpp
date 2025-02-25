@@ -9,8 +9,13 @@ public:
                 start=mid+1;
             else if(nums[mid]<nums[end])
                 end=mid;
-            else
+            else{
+                if (nums[end - 1] > nums[end]) {
+                    start = end; 
+                    break;
+                }
                 end--;
+            }
             mid=start+(end-start)/2;
         }return start;
     }
@@ -31,8 +36,7 @@ public:
     }
     bool search(vector<int>& nums, int target) {
         int p=pivot(nums,nums.size());
-        if(target>=nums[p] && target<=nums[nums.size()-1])
-            return BinarySearch(nums,p,nums.size()-1,target);
-        return BinarySearch(nums,0,p-1,target);
+        
+        return BinarySearch(nums, p, nums.size() - 1, target) || BinarySearch(nums, 0, p - 1, target);
     }
 };
