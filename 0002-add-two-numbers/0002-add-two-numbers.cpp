@@ -10,18 +10,6 @@
  */
 class Solution {
 public:
-    ListNode* reverse(ListNode* head){
-        ListNode* curr=head;
-        ListNode* prev=NULL;
-        ListNode* next=NULL;
-        while(curr!=NULL){
-            next=curr->next;
-            curr->next=prev;
-            prev=curr;
-            curr=next;
-        }
-        return prev;
-    }
     void insertAtTail(ListNode* &head,ListNode* &tail,int digit){
         ListNode* temp=new ListNode(digit);
         if(head==NULL){
@@ -57,11 +45,8 @@ public:
         return anshead;
     }
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        //l1=reverse(l1);
-        //l2=reverse(l2);
 
         ListNode* ans=add(l1,l2);
-        //ans=reverse(ans);
         return ans;
     }
 };
