@@ -72,8 +72,8 @@ public:
         return anshead;
     }
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        l1=reverse(l1);
-        l2=reverse(l2);
+        //l1=reverse(l1);
+        //l2=reverse(l2);
 
         ListNode* ans=add(l1,l2);
         //ans=reverse(ans);
