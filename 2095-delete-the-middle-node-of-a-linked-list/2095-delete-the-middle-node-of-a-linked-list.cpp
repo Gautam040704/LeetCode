@@ -20,6 +20,9 @@ public:
         return len;
     }
     ListNode* deleteMiddle(ListNode* head) {
+        if(head->next==NULL){
+            return NULL;
+        }
         ListNode* curr=head;
         ListNode* prev=NULL;
         int n=getLen(head);
