@@ -23,18 +23,14 @@ public:
         if(head->next==NULL){
             return NULL;
         }
-        ListNode* curr=head;
-        ListNode* prev=NULL;
-        int n=getLen(head);
-        int cnt=0;
-        while(cnt<n/2){
-            prev=curr;
-            curr=curr->next;
-            cnt++;
+        ListNode* slow = head;
+        ListNode* fast = head->next;
+        while(fast->next != nullptr && fast->next->next != nullptr){
+            slow = slow->next;
+            fast = fast->next->next;
         }
-        prev->next=curr->next;
-        curr->next=NULL;
-        delete curr;
+        slow->next = slow->next->next;
+
         return head;
     }
 };
