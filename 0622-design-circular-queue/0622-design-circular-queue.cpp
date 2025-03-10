@@ -14,7 +14,7 @@ public:
         // if((front==0 && rear==size-1) || (rear==(front-1)%(size-1))){
         //     return false;
         // }
-        if((rear + 1) % size == front)
+        if(isFull())
             return false;
         else if(front==-1){
             front=rear=0;
