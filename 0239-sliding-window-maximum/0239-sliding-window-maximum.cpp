@@ -11,7 +11,7 @@ public:
             }
             dq.push_back(num);
 
-            if(!dq.empty() && i-dq.front()>=k){
+            if(i >= k && nums[i - k] == dq.front()){
                 dq.pop_front();
             }
 
