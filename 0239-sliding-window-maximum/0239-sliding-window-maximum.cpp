@@ -11,7 +11,7 @@ public:
         }
         ans.push_back(nums[dq.front()]);
         for(int i=k;i<nums.size();i++){
-            while(!dq.front() && i-dq.front()>=k){
+            while(!dq.empty() && i-dq.front()>=k){
                 dq.pop_front();
             }
             while(!dq.empty() && nums[dq.back()]<=nums[i]){
