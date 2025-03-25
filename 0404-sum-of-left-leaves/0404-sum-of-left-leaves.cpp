@@ -11,22 +11,22 @@
  */
 class Solution {
 public:
-    int inorder(TreeNode* root){
+    void inorder(TreeNode* root,int &sum){
         //base case
         
         if(root==NULL){
-            return 0;
+            return;
         }
-        int ans=0;
+        
+        inorder(root->left,sum);
         if(root->left != NULL && root->left->left == NULL && root->left->right == NULL){
-            ans+=root->left->val;
+            sum+=root->left->val;
         }
-        ans+=inorder(root->left);
-        ans+=inorder(root->right);
-            
-        return ans;
+        inorder(root->right,sum);
     }
     int sumOfLeftLeaves(TreeNode* root) {
-        return inorder(root);
+        int sum=0;
+        inorder(root,sum);
+        return sum;
     }
 };
