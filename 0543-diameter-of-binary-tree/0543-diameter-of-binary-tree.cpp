@@ -20,15 +20,30 @@ public:
         int answer=max(left,right)+1;
         return answer;
     }
-    int diameterOfBinaryTree(TreeNode* root) {
+    pair<int,int> maxHeight(TreeNode* root){//<int,int>--><diameter,height>
         if(root==NULL){
-            return 0;
+            pair<int,int> p=make_pair(0,0);
+            return p;
         }
-        int op1=diameterOfBinaryTree(root->left);
-        int op2=diameterOfBinaryTree(root->right);
-        int op3=height(root->left)+height(root->right);
 
-        int ans=max(op1,max(op2,op3));
+        pair<int,int> left=maxHeight(root->left);
+        pair<int,int> right=maxHeight(root->right);
+
+        int op1=left.first;
+        int op2=right.first;
+        int op3=left.second+right.second;
+
+        pair<int,int> ans;
+        ans.first=max(op1,max(op2,op3));
+        ans.second=max(left.second,right.second)+1;
+        // int op1=diameterOfBinaryTree(root->left);
+        // int op2=diameterOfBinaryTree(root->right);
+        // int op3=height(root->left)+height(root->right);
+
+        //int ans=max(op1,max(op2,op3));
         return ans;
+    }
+    int diameterOfBinaryTree(TreeNode* root) {
+        return maxHeight(root).first;
     }
 };
