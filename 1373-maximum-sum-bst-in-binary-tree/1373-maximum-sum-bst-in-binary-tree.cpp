@@ -34,15 +34,13 @@ info solve(TreeNode* root,int &ans){
 
     if(left.isBst && right.isBst && (root->val>left.maxi && root->val<right.mini)){
         currNode.isBst=true;
+        currNode.sum=left.sum+right.sum+root->val;
+        ans=max(ans,currNode.sum);
     }
     else{
         currNode.isBst=false;
     }
 
-    //answer update
-    if(currNode.isBst){
-        ans=max(ans,currNode.sum);
-    }
     return currNode;
 }
 class Solution {
