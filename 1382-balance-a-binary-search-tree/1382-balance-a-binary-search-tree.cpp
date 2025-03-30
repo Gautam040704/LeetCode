@@ -20,7 +20,7 @@ public:
         inorder(root->right,in);
     }
 
-    TreeNode* inorderToBst(int s,int e,vector<int> in){
+    TreeNode* inorderToBst(int s,int e,vector<int> &in){
         if(s>e){
             return NULL;
         }
