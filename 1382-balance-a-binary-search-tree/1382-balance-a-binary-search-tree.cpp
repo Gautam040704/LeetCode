@@ -33,8 +33,7 @@ public:
     TreeNode* balanceBST(TreeNode* root) {
         vector<int> in;
         inorder(root,in);
-        int n=in.size();
 
-        return inorderToBst(0,n-1,in);
+        return inorderToBst(0,in.size()-1,in);
     }
 };
