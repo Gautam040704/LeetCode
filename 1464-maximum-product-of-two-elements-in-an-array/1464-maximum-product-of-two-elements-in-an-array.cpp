@@ -10,6 +10,7 @@ public:
         int num2=pq.top();
         pq.pop();
 
-        return ((num1-1)*(num2-1));
+        int result=(num1-1)*(num2-1);
+        return result;
     }
 };
