@@ -102,6 +102,9 @@ public:
 
         //insert all string into trie
         for(int i=0;i<v.size();i++){
+            if(v[i].empty()){
+                return "";
+            }
             t->insertWord(v[i]);
         }
 
