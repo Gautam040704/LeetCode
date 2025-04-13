@@ -16,7 +16,7 @@ public:
                     break;
                 }
             }
-            if(match==false){
+            if(!match){
                 break;
             }
             else{
