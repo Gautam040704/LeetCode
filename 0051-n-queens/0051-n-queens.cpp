@@ -32,8 +32,8 @@ public:
             if(board[x][y]=="Q"){
                 return false;
             }
-            x--;
             y--;
+            x--;
         }
 
         x=row;
