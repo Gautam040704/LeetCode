@@ -20,20 +20,27 @@ public:
         return len;
     }
     ListNode* rotateRight(ListNode* head, int k) {
-        if(head==NULL || head->next==NULL)
+        if(head==NULL || head->next==NULL){
             return head;
-        int n=getLen(head);
-        ListNode* curr=head;
+        }
+
+        int n = getLen(head);
+
+        ListNode* curr = head;
         while(curr->next!=NULL){
             curr=curr->next;
         }
+
         curr->next=head;
         curr=head;
+
         for(int i=0;i<n-(k%n)-1;i++){
             curr=curr->next;
         }
-        head=curr->next;
+
+        head = curr->next;
         curr->next=NULL;
+
         return head;
     }
 };
