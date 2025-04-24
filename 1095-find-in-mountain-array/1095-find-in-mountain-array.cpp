@@ -47,7 +47,7 @@ public:
         int mid = s+(e-s)/2;
         while(s<e){
             int x = mount.get(mid);
-            if(x==target){
+            if(x == target){
                 return mid;
             }
             else if(x>target){
