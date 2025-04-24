@@ -64,7 +64,7 @@ public:
         int n = mountainArr.length();
         int peakElement = peak(0,n-1,mountainArr);
         int l = left(0,peakElement,mountainArr,target);
-        if(l!=-1){
+        if(l != -1){
             return l;
         }
         return right(peakElement,n,mountainArr,target);
