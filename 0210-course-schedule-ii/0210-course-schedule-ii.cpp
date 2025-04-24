@@ -34,6 +34,8 @@ public:
         if(ans.size()==numCourses){
             return ans;
         }
-        return {};
+        else{
+            return {};
+        }
     }
 };
