@@ -78,6 +78,26 @@ public:
         // vector<int> dp(n+1,-1);
         // return solve1(n,days,costs,0,dp);
 
-        return solve2(n,days,costs);
+        // return solve2(n,days,costs);
+        int ans = 0;
+        queue<pair<int,int>> month;
+        queue<pair<int,int>> week;
+
+        for(int day:days){
+            //step1: remove expire days
+            while(!month.empty() && month.front().first+30<=day)
+                month.pop();
+
+            while(!week.empty() && week.front().first+7<=day)
+                week.pop();
+
+            //step2: add cost for current day
+            week.push(make_pair(day,ans+costs[1]));
+            month.push(make_pair(day,ans+costs[2]));
+
+            //step3: update ans
+            ans = min(ans+costs[0],min(week.front().second,month.front().second));
+        }
+        return ans;
     }
 };
