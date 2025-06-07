@@ -47,7 +47,7 @@ public:
         return dp[index];
     }
 
-    int solve2(int n,vector<int>& days, vector<int>& cost,int index){
+    int solve2(int n,vector<int>& days, vector<int>& cost){
         vector<int> dp(n+1,INT_MAX);
         dp[n] = 0;
 
@@ -78,6 +78,6 @@ public:
         // vector<int> dp(n+1,-1);
         // return solve1(n,days,costs,0,dp);
 
-        return solve2(n,days,costs,0);
+        return solve2(n,days,costs);
     }
 };
