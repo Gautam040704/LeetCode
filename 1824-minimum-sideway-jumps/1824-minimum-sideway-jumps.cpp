@@ -63,7 +63,7 @@ public:
                     //sideway jump
                     for(int i=1;i<=3;i++){
                         if(currlane != i && ob[pos] != i)
-                            ans = min(ans,1+dp[i][pos]);
+                            ans = min(ans,1+dp[i][pos+1]);
                     }
                     dp[currlane][pos] = ans;
                 }
