@@ -22,17 +22,47 @@ public:
         return dp[index][n] = max(include, exclude);
     }
 
+    int solve2(vector<int> &s){
+        int k = s.size();
+        vector<vector<int>> dp1(k+2, vector<int> (k,0));
+        vector<vector<int>> dp2(k+2, vector<int> (k,0));
+
+        for(int index = k-2; index>=0;index--){
+            for(int n = 1;n<=k/3;n++){
+                int include = s[index] + dp1[index+2][n-1];
+                int exclude = 0 + dp1[index+1][n];
+
+                dp1[index][n] = max(include, exclude);
+            }
+        }
+        int case1 = dp1[0][k/3];
+
+        for(int index = k-1; index>=1;index--){
+            for(int n = 1;n<=k/3;n++){
+                int include = s[index] + dp2[index+2][n-1];
+                int exclude = 0 + dp2[index+1][n];
+
+                dp2[index][n] = max(include, exclude);
+            }
+        }
+        int case2 = dp2[1][k/3];
+
+        return max(case1, case2);
+    }
+
     int maxSizeSlices(vector<int>& slices) {
         int k = slices.size();
         // int case1 = solve(0, k-2, slices, k/3);
         // int case2 = solve(1, k-1, slices, k/3);
         // return max(case1, case2);
 
-        vector<vector<int>> dp1(k, vector<int> (k,-1));
-        int case1 = solve1(0, k-2, slices, k/3, dp1);
-        
-        vector<vector<int>> dp2(k, vector<int> (k,-1));
-        int case2 = solve1(1, k-1, slices, k/3, dp2);
-        return max(case1, case2);
+        // vector<vector<int>> dp1(k, vector<int> (k,-1));
+        // int case1 = solve1(0, k-2, slices, k/3, dp1);
+
+        // vector<vector<int>> dp2(k, vector<int> (k,-1));
+        // int case2 = solve1(1, k-1, slices, k/3, dp2);
+        // return max(case1, case2);
+
+        return solve2(slices);
     }
 };
