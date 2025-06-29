@@ -83,8 +83,11 @@ public:
 
     int solve3(vector<int> &nums1, vector<int> &nums2){
         int n = nums1.size();
-        vector<int> curr(n+1,0);
-        vector<int> next(n+1,0);
+        
+        int swap = 0;
+        int noswap = 0;
+        int currswap = 0;
+        int currnoswap = 0;
 
         for(int index = n-1;index>=1;index--){
             for(int swapped = 1;swapped>=0;swapped--){
@@ -93,22 +96,29 @@ public:
                 int prev2 = nums2[index-1];
 
                 //catch
-                if(swapped)
-                    swap(prev1, prev2);
+                if(swapped){
+                    int temp = prev2;
+                    prev2 = prev1;
+                    prev1 = temp;
+                }
                 
                 //noswap
                 if(nums1[index] > prev1 && nums2[index] > prev2)
-                    ans = next[0];
+                    ans = noswap;
 
                 //swap
                 if(nums1[index] > prev2 && nums2[index] > prev1)
-                    ans = min(ans, 1 + next[1]);
+                    ans = min(ans, 1 + swap);
                 
-                curr[swapped] = ans;
+                if(swapped)
+                    currswap = ans;
+                else
+                    currnoswap = ans;
             }
-            next = curr;
+            swap = currswap;
+            noswap = currnoswap;
         }
-        return curr[0];
+        return min(swap, noswap);
     }
 
     int minSwap(vector<int>& nums1, vector<int>& nums2) {
