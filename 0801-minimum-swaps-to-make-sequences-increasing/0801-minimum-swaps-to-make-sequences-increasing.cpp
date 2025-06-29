@@ -81,6 +81,36 @@ public:
         return dp[1][0];
     }
 
+    int solve3(vector<int> &nums1, vector<int> &nums2){
+        int n = nums1.size();
+        vector<int> curr(n+1,0);
+        vector<int> next(n+1,0);
+
+        for(int index = n-1;index>=1;index--){
+            for(int swapped = 1;swapped>=0;swapped--){
+                int ans = INT_MAX;
+                int prev1 = nums1[index-1];
+                int prev2 = nums2[index-1];
+
+                //catch
+                if(swapped)
+                    swap(prev1, prev2);
+                
+                //noswap
+                if(nums1[index] > prev1 && nums2[index] > prev2)
+                    ans = next[0];
+
+                //swap
+                if(nums1[index] > prev2 && nums2[index] > prev1)
+                    ans = min(ans, 1 + next[1]);
+                
+                curr[swapped] = ans;
+            }
+            next = curr;
+        }
+        return curr[0];
+    }
+
     int minSwap(vector<int>& nums1, vector<int>& nums2) {
         nums1.insert(nums1.begin(), -1);
         nums2.insert(nums2.begin(), -1);
@@ -92,6 +122,8 @@ public:
         vector<vector<int>> dp(n, vector<int> (2,-1));
         //return solve1(nums1, nums2, 1, swapped, dp);
         
-        return solve2(nums1, nums2);
+        // return solve2(nums1, nums2);
+
+        return solve3(nums1, nums2);
     }
 };
