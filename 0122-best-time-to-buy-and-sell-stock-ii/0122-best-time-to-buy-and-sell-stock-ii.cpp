@@ -31,6 +31,25 @@ public:
         return dp[index][buy] = profit;
     }
 
+    int solve2(vector<int> &prices){
+        int n = prices.size();
+        vector<vector<int> > dp(n+1, vector<int> (2, 0));
+
+        for(int index=n-1;index>=0;index--){
+            for(int buy=0;buy<=1;buy++){
+                int profit = 0;
+                if(buy){
+                    profit = max(-prices[index] + dp[index+1][0], 0 + dp[index+1][1]);
+                }
+                else{
+                    profit = max(prices[index] + dp[index+1][1], 0 + dp[index+1][0]);
+                }
+                dp[index][buy] = profit;
+            }
+        }
+        return dp[0][1];
+    }
+
     int maxProfit(vector<int>& prices) {
         // int maxi=0;
         // int start=prices[0];
@@ -46,6 +65,7 @@ public:
         // return solve(0, 1, prices);
         int n = prices.size();
         vector<vector<int>> dp(n+1, vector<int> (2, -1));
-        return solve1(0, 1, prices, dp);
+        // return solve1(0, 1, prices, dp);
+        return solve2(prices);
     }
 };
