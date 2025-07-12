@@ -15,6 +15,7 @@ public:
         }
         return ans;
     }
+
     vector<int> prevSmaller(vector<int> arr,int n){
         stack<int> s;
         s.push(-1);
@@ -30,6 +31,7 @@ public:
         }
         return ans;
     }
+
     int largestRectangleArea(vector<int> &heights,int n) {
         //int n=heights.size();
 
@@ -53,32 +55,50 @@ public:
         }
         return area;
     }
+
     int maximalRectangle(vector<vector<char>>& matrix) {
-        vector<vector<int>> mat(matrix.size(), vector<int>(matrix[0].size()));
+        // vector<vector<int>> mat(matrix.size(), vector<int>(matrix[0].size()));
 
-        for (size_t i = 0; i < matrix.size(); i++) {
-            for (size_t j = 0; j < matrix[i].size(); j++) {
-                mat[i][j] = matrix[i][j] - '0';  
-            }
-        }
-        int n=matrix.size();
-        int m=matrix[0].size();
-        //compute area of first row
-        int area=largestRectangleArea(mat[0],m);
+        // for (size_t i = 0; i < matrix.size(); i++) {
+        //     for (size_t j = 0; j < matrix[i].size(); j++) {
+        //         mat[i][j] = matrix[i][j] - '0';  
+        //     }
+        // }
+        // int n=matrix.size();
+        // int m=matrix[0].size();
+        // //compute area of first row
+        // int area=largestRectangleArea(mat[0],m);
 
-        for(int i=1;i<n;i++){
-            for(int j=0;j<m;j++){
-                //row update: by adding prev row values
-                if(mat[i][j]!=0){
-                   mat[i][j]=mat[i][j]+mat[i-1][j];
+        // for(int i=1;i<n;i++){
+        //     for(int j=0;j<m;j++){
+        //         //row update: by adding prev row values
+        //         if(mat[i][j]!=0){
+        //            mat[i][j]=mat[i][j]+mat[i-1][j];
+        //         }
+        //         else{
+        //             mat[i][j]=0;
+        //         }
+        //     }
+        //     //entire row is updated now
+        //     area=max(area,largestRectangleArea(mat[i],m));
+        // }
+        // return area;
+
+        int maxi = INT_MIN;
+        vector<int> histogram(matrix[0].size(), 0);
+
+        for(int i=0;i<matrix.size();i++){
+            //to create histogram array
+            for(int j=0;j<histogram.size();j++){
+                if(matrix[i][j] == '1'){
+                    histogram[j]++;
                 }
                 else{
-                    mat[i][j]=0;
+                    histogram[j] = 0;
                 }
             }
-            //entire row is updated now
-            area=max(area,largestRectangleArea(mat[i],m));
+            maxi = max(maxi, largestRectangleArea(histogram, histogram.size()));
         }
-        return area;
+        return maxi;
     }
 };
