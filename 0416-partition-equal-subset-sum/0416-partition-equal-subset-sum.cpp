@@ -1,96 +1,34 @@
 class Solution {
 public:
-    bool solve(int index, vector<int> &nums, int n,int target){
-        if(index >= n)
-            return 0;
-        if(target < 0)
-            return 0;
+    bool solve(int index, int n, int target, vector<int> &nums, vector<vector<int>> &dp){
         if(target == 0)
             return 1;
         
-        bool incl = solve(index+1, nums,n,target-nums[index]);
-        bool excl = solve(index+1, nums,n,target-0);
-
-        return incl or excl;
-    }
-
-    bool solve1(int index, vector<int> &nums, int n,int target,vector<vector<int>> &dp){
-        if(index >= n)
+        if(index == n || target < 0)
             return 0;
-        if(target < 0)
-            return 0;
-        if(target == 0)
-            return 1;
         
         if(dp[index][target] != -1)
             return dp[index][target];
 
-        bool incl = solve1(index+1, nums,n,target-nums[index],dp);
-        bool excl = solve1(index+1, nums,n,target-0,dp);
+        int inc = solve(index+1, n, target-nums[index], nums, dp);
+        int exc = solve(index+1, n, target, nums, dp);
 
-        return dp[index][target] = incl or excl;
-    }
-
-    bool solve2(int n, vector<int> &nums, int total){
-        vector<vector<int>> dp(n+1,vector<int> (total+1,0));
-
-        for(int i=0;i<=n;i++){
-            dp[i][0] = 1;
-        }
-
-        for(int index = n-1;index>=0;index--){
-            for(int target=0;target<=total/2;target++){
-                bool incl = 0;
-                if(target - nums[index] >= 0)
-                    incl = dp[index+1][target-nums[index]];
-                bool excl = dp[index+1][target-0];
-
-                dp[index][target] = incl or excl;
-            }
-        }
-        return dp[0][total/2];
-    }
-
-    bool solve3(int n, vector<int> &nums, int total){
-        vector<int> curr(total+1,0);
-        vector<int> next(total+1,0);
-
-        curr[0] = 1;
-        next[0] = 1;
-
-        for(int index = n-1;index>=0;index--){
-            for(int target=0;target<=total/2;target++){
-                bool incl = 0;
-                if(target - nums[index] >= 0)
-                    incl = next[target-nums[index]];
-                bool excl = next[target-0];
-
-                curr[target] = incl or excl;
-            }
-            next = curr;
-        }
-        return next[total/2];
+        return dp[index][target] = inc or exc;
     }
 
     bool canPartition(vector<int>& nums) {
         int n = nums.size();
+
         int total = 0;
         for(int i=0;i<n;i++){
             total += nums[i];
         }
 
         if(total & 1)
-            return 0;
+            return false;
         
-        int target = total/2;
-
-        // return solve(0,nums,n,target);
-
-        // vector<vector<int>> dp(n,vector<int> (target+1,-1));
-        // return solve1(0, nums, n, target, dp);
-
-        // return solve2(n, nums, total);
-
-        return solve3(n, nums, total);
+        vector<vector<int>> dp(n, vector<int> ((total/2)+1, -1));
+        
+        return solve(0, n, total/2, nums, dp);
     }
 };
