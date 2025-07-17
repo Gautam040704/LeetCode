@@ -1,6 +1,6 @@
 class Solution {
 public:
-    int solve(int i, int j1, int j2, vector<vector<int>> &grid, int n, int m){
+    int solve(int i, int j1, int j2, vector<vector<int>> &grid, int n, int m, vector<vector<vector<int>>> &dp){
         if(j1 < 0 || j1 >= m || j2 < 0 || j2 >= m)
             return -1e9;
         
@@ -10,6 +10,9 @@ public:
             else
                 return grid[i][j1] + grid[i][j2];
         }
+        
+        if(dp[i][j1][j2] != -1)
+            return dp[i][j1][j2];
 
         int maxi = -1e9;
         for(int dj1=-1; dj1<=1;dj1++){
@@ -20,18 +23,19 @@ public:
                 else
                     value = grid[i][j1] + grid[i][j2];
                 
-                value += solve(i+1, j1+dj1, j2+dj2, grid, n, m);
+                value += solve(i+1, j1+dj1, j2+dj2, grid, n, m, dp);
 
                 maxi = max(maxi, value);
             }
         }
-        return maxi;
+        return dp[i][j1][j2] = maxi;
     }
 
     int cherryPickup(vector<vector<int>>& grid) {
         int n = grid.size();
         int m = grid[0].size();
+        vector<vector<vector<int>>> dp(n, vector<vector<int>> (m, vector<int> (m, -1))); 
 
-        return solve(0, 0, m-1, grid, n, m);
+        return solve(0, 0, m-1, grid, n, m, dp);
     }
 };
