@@ -1,51 +1,29 @@
 class Solution {
 public:
-    int solve(vector<int>& coins, int amount){
-        if(amount == 0)
-            return 0;
-        if(amount < 0)
-            return INT_MAX;
+    int solve(int index, int n, int amount, vector<int> &coins, vector<vector<int>> &dp){
+        if(index == n-1){
+            if(amount % coins[index] == 0)
+                return amount/coins[index];
+            return 1e9;
+        }
+
+        if(dp[index][amount] != -1)
+            return dp[index][amount];
         
-        int mini = INT_MAX;
-        for(int i=0; i<coins.size();i++){
-            int ans = solve(coins,amount-coins[i]);
-            if(ans != INT_MAX)
-              mini = min(mini,1+ans);  
-        }
-        return mini;
+        int exc = 0 + solve(index+1, n, amount, coins, dp);
+        int inc = INT_MAX;
+        if(coins[index] <= amount)
+            inc = 1 + solve(index, n, amount-coins[index], coins, dp);
+        
+        return dp[index][amount] = min(inc, exc);
     }
-
-    int solve1(vector<int>& coins, int amount,vector<int> &dp){
-        if(amount == 0)
-            return 0;
-        if(amount < 0)
-            return INT_MAX;
-
-        if(dp[amount] != -1){
-            return dp[amount];
-        }
-
-        int mini = INT_MAX;
-        for(int i=0; i<coins.size();i++){
-            int ans = solve1(coins,amount-coins[i],dp);
-            if(ans != INT_MAX)
-              mini = min(mini,1+ans);  
-        }
-        dp[amount] = mini;
-        return mini;
-    }
-
     int coinChange(vector<int>& coins, int amount) {
-        // int ans = solve(coins,amount);
-        // if(ans == INT_MAX)
-        //     return -1;
-        // return ans;
+        int n = coins.size();
+        vector<vector<int>> dp(n, vector<int> (amount+1, -1));
+        int ans = solve(0, n, amount, coins, dp);
 
-        vector<int> dp(amount+1,-1);
-        int ans = solve1(coins,amount,dp);
-        if(ans == INT_MAX)
+        if(ans == 1e9)
             return -1;
-        else
-            return ans;
+        return ans;
     }
 };
