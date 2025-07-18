@@ -1,28 +1,37 @@
 class Solution {
 public:
-    int cnt;
-    void targetSum(int total,vector<int>& nums, int target,int n){
-        if(n<0){
-            if(total==target)
-                cnt++;
-            return;
+    int solve(int index, int k, vector<int> &nums, vector<vector<int>> &dp){
+        if(index == 0){
+            if(k == 0 && nums[0] == 0)
+                return 2;
+            if(k == 0 || k == nums[0])
+                return 1;
+            return 0;
         }
-        if(total-(2*nums[n])>=target){
-            targetSum(total-(2*nums[n]),nums,target,n-1);
-            targetSum(total,nums,target,n-1);
-        }
-        else
-            targetSum(total,nums,target,n-1);
-        return;
+
+        if(dp[index][k] != -1)
+            return dp[index][k];
+        
+        int inc = 0;
+        if(k >= nums[index])
+            inc = solve(index-1, k-nums[index], nums, dp);
+        int exc = solve(index-1, k, nums, dp);
+
+        return dp[index][k] = inc + exc;
     }
+
     int findTargetSumWays(vector<int>& nums, int target) {
-        int total=0;
-        int n=nums.size();
-        for(int i=0;i<n;i++){
-            total+=nums[i];
+        int n = nums.size();
+        int total = 0;
+        for(auto it: nums){
+            total += it;
         }
-        cnt=0;
-        targetSum(total,nums,target,n-1);
-        return cnt;
+
+        int k = (total+target)/2;
+        if((total+target)%2 != 0 || total+target > 0)
+            return 0;
+        
+        vector<vector<int>> dp(n+1, vector<int> (k+1, -1));
+        return solve(n-1, k, nums, dp);
     }
 };
