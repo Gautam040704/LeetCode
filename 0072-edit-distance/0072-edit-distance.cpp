@@ -131,6 +131,11 @@ public:
         vector<vector<int>> dp(word1.size()+1, vector<int> (word2.size()+1, -1));
         // return solve1(word1, word2, 0, 0, dp);
         // return solve2(word1, word2);
+
+        if(word1.size() == 0)
+            return word2.size();
+        if(word2.size() == 0)
+            return word1.size();
         return solve3(word1, word2);
     }
 };
