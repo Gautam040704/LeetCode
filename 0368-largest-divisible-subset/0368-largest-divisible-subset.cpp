@@ -1,6 +1,7 @@
 class Solution {
 public:
     vector<int> largestDivisibleSubset(vector<int>& arr) {
+        sort(arr.begin(), arr.end());
         vector<int> dp(arr.size(), 1), hash(arr.size());
         int maxi = 1;
         int lastIndex = 0;
