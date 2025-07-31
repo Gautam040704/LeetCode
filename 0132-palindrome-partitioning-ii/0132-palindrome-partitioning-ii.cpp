@@ -1,6 +1,6 @@
 class Solution {
 public:
-    bool isPalindrome(string a){
+    bool isPalindrome(string &a){
         int i = 0;
         int j = a.length()-1;
         while(i<j){
