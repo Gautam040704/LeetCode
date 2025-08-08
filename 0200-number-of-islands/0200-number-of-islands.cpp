@@ -1,29 +1,44 @@
 class Solution {
 public:
-    void dfs(vector<vector<char>>& grid,int row,int col,int maxc,int maxr){
-        grid[row][col]='0';
-        int r[4] = {0,-1,0,1};
-        int c[4] = {1,0,-1,0};
-        for(int i=0;i<4;i++){
-            int nr = row+r[i];
-            int nc = col+c[i];
-            if(nc<maxc && nr<maxr && nr>=0 && nc>=0 && grid[nr][nc]=='1'){
-                dfs(grid,nr,nc,maxc,maxr);
+    void bfs(int row, int col, vector<vector<int>> &vis, vector<vector<char>> &grid){
+        vis[row][col] = 1;
+        queue<pair<int, int>> q;
+        q.push({row, col});
+        int n = grid.size();
+        int m = grid[0].size();
+        int drow[] = {-1, 0, 1, 0};
+        int dcol[] = {0, 1, 0, -1};
+
+        while(!q.empty()){
+            int arow = q.front().first;
+            int acol = q.front().second;
+            q.pop();
+
+            for(int i=0;i<4;i++){
+                int nrow = arow + drow[i];
+                int ncol = acol + dcol[i];
+
+                if(nrow>=0 && nrow<n && ncol>=0 && ncol<m && !vis[nrow][ncol] && grid[nrow][ncol] == '1'){
+                    vis[nrow][ncol] = 1;
+                    q.push({nrow, ncol});
+                }
             }
         }
     }
+
     int numIslands(vector<vector<char>>& grid) {
-        int r = grid.size();
-        int c = grid[0].size();
+        int n = grid.size();
+        int m = grid[0].size();
+        vector<vector<int>> vis(n, vector<int> (m, 0));
         int count = 0;
-        for(int i=0;i<r;i++){
-            for(int j=0;j<c;j++){
-                if(grid[i][j]=='1'){
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(!vis[i][j] && grid[i][j] == '1'){
                     count++;
-                    dfs(grid,i,j,c,r);
+                    bfs(i, j, vis, grid);
                 }
             }
-        } 
+        }
         return count;
     }
 };
