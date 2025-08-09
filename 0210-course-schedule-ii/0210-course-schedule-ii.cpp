@@ -1,21 +1,21 @@
 class Solution {
 public:
-    vector<int> findOrder(int numCourses, vector<vector<int>>& pre) {
+    vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {
         vector<vector<int>> adj(numCourses);
-        vector<int> ind(numCourses,0);
-        for(int i=0;i<pre.size();i++){
-            int v=pre[i][0];
-            int u=pre[i][1];
+        vector<int> ind(numCourses, 0);
 
-            adj[u].push_back(v);
-            ind[v]++;
+        for(int i=0;i<prerequisites.size();i++){
+            int u = prerequisites[i][0];
+            int v = prerequisites[i][1];
+
+            adj[v].push_back(u);
+            ind[u]++;
         }
 
         queue<int> q;
         for(int i=0;i<numCourses;i++){
-            if(ind[i]==0){
+            if(ind[i] == 0)
                 q.push(i);
-            }
         }
 
         vector<int> ans;
@@ -24,18 +24,15 @@ public:
             q.pop();
             ans.push_back(node);
 
-            for(auto neighbour:adj[node]){
-                ind[neighbour]--;
-                if(ind[neighbour]==0){
-                    q.push(neighbour);
-                }
+            for(auto it: adj[node]){
+                ind[it]--;
+                if(ind[it] == 0)
+                    q.push(it);
             }
         }
-        if(ans.size()==numCourses){
+
+        if(ans.size() == numCourses)
             return ans;
-        }
-        else{
-            return {};
-        }
+        return {};
     }
 };
