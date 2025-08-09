@@ -1,11 +1,12 @@
 class Solution {
 public:
-    bool canFinish(int numCourses, vector<vector<int>>& pre) {
-        unordered_map<int,list<int>> adj;
-        vector<int> ind(numCourses,0);
-        for(int i=0;i<pre.size();i++){
-            int v=pre[i][0];
-            int u=pre[i][1];
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+        vector<vector<int>> adj(numCourses);
+        vector<int> ind(numCourses, 0);
+
+        for(int i=0;i<prerequisites.size();i++){
+            int u = prerequisites[i][0];
+            int v = prerequisites[i][1];
 
             adj[u].push_back(v);
             ind[v]++;
@@ -13,28 +14,25 @@ public:
 
         queue<int> q;
         for(int i=0;i<numCourses;i++){
-            if(ind[i]==0){
+            if(ind[i] == 0)
                 q.push(i);
-            }
         }
 
-        int count = 0;
-        
+        int cnt = 0;
         while(!q.empty()){
             int node = q.front();
             q.pop();
-            count++;
+            cnt++;
 
-            for(auto neighbour: adj[node]){
-                ind[neighbour]--;
-                if(ind[neighbour]==0){
-                    q.push(neighbour);
-                }
+            for(auto it: adj[node]){
+                ind[it]--;
+                if(ind[it] == 0)
+                    q.push(it);
             }
         }
-        if(count==numCourses){
+
+        if(cnt == numCourses)
             return true;
-        }
         return false;
     }
 };
