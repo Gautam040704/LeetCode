@@ -1,57 +1,40 @@
 class Solution {
 public:
-    void dfs(int node,int parent,int &timer,vector<int> &disc,vector<int> &low,vector<vector<int>> &result,
-    vector<vector<int>> &adj,unordered_map<int,bool> &vis){
-        vis[node] = true;
-        disc[node] = low[node] = timer++;
+    int timer = 1;
+    void dfs(int node, int parent, vector<vector<int>> &adj, vector<int> &vis, vector<int> &tin, vector<int> &low,
+    vector<vector<int>> &bridges){
+        vis[node] = 1;
+        tin[node] = low[node] = timer;
+        timer++;
 
-        for(auto ngh:adj[node]){
-            if(ngh == parent){
+        for(auto it: adj[node]){
+            if(it == parent)
                 continue;
-            }
-            if(!vis[ngh]){
-                dfs(ngh,node,timer,disc,low,result,adj,vis);
-                low[node] = min(low[node],low[ngh]);
+            
+            if(!vis[it]){
+                dfs(it, node, adj, vis, tin, low, bridges);
+                low[node] = min(low[it], low[node]);
 
-                //check edge is bridge
-                if(low[ngh]>disc[node]){
-                    vector<int> ans;
-                    ans.push_back(node);
-                    ans.push_back(ngh);
-                    result.push_back(ans);
+                if(low[it] > tin[node]){
+                    bridges.push_back({it, node});
                 }
             }
             else{
-                //back edge
-                low[node] = min(low[node],disc[ngh]);
+                low[node] = min(low[it], low[node]);
             }
         }
     }
+
     vector<vector<int>> criticalConnections(int n, vector<vector<int>>& connections) {
         vector<vector<int>> adj(n);
-        for(auto it:connections){
+        for(auto it: connections){
             adj[it[0]].push_back(it[1]);
             adj[it[1]].push_back(it[0]);
         }
 
-        int timer = 0;
-        vector<int> disc(n);
-        vector<int> low(n);
-        int parent = -1;
-        unordered_map<int,bool> vis;
-
-        for(int i=0;i<n;i++){
-            disc[i] = -1;
-            low[i] = -1;
-        }
-        
-        vector<vector<int>> result;
-        //dfs
-        for(int i=0;i<n;i++){
-            if(!vis[i]){
-                dfs(i,parent,timer,disc,low,result,adj,vis);
-            }
-        }
-        return result;
+        vector<int> vis(n, 0), tin(n), low(n);
+        vector<vector<int>> bridges;
+        dfs(0, -1, adj, vis, tin, low, bridges);
+        return bridges;
     }
 };
