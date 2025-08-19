@@ -11,17 +11,18 @@
  */
 class Solution {
 public:
-    void inorder(TreeNode* root,vector<int> &in){
-        if(root==NULL){
+    void inorder(TreeNode* root, vector<int> &ans){
+        if(!root)
             return;
-        }
-        inorder(root->left,in);
-        in.push_back(root->val);
-        inorder(root->right,in);
+        
+        inorder(root->left, ans);
+        ans.push_back(root->val);
+        inorder(root->right, ans);
     }
+
     vector<int> inorderTraversal(TreeNode* root) {
-        vector<int> in;
-        inorder(root,in);
-        return in;
+        vector<int> ans;
+        inorder(root, ans);
+        return ans;
     }
 };
