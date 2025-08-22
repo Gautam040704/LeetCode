@@ -12,38 +12,31 @@
 class Solution {
 public:
     vector<vector<int>> verticalTraversal(TreeNode* root) {
-        vector<vector<int>> ans;
-        map<int,map<int,vector<int>>> nodes;
-        queue<pair<TreeNode*,pair<int,int>>> q;
-        if(root==NULL){
-            return ans;
-        }
-
-        q.push(make_pair(root,make_pair(0,0)));
+        map<int, map<int, multiset<int>>> nodes;
+        queue<pair<TreeNode*, pair<int, int>>> q;
+        q.push({root, {0, 0}});
 
         while(!q.empty()){
-            pair<TreeNode*,pair<int,int>> temp=q.front();
+            auto it = q.front();
             q.pop();
-            TreeNode* frontNode=temp.first;
-            int hd=temp.second.first;
-            int lvl=temp.second.second;
+            TreeNode* node = it.first;
+            int x = it.second.first;
+            int y = it.second.second;
 
-            nodes[hd][lvl].push_back(frontNode->val);
-
-            if(frontNode->left){
-                q.push(make_pair(frontNode->left,make_pair(hd-1,lvl+1)));
-            }
-            if(frontNode->right){
-                q.push(make_pair(frontNode->right,make_pair(hd+1,lvl+1)));
-            }
+            nodes[x][y].insert(node->val);
+            if(node->left)
+                q.push({node->left, {x-1, y+1}});
+            if(node->right)
+                q.push({node->right, {x+1, y+1}});
         }
-        for (auto& i : nodes) {  // Iterate over horizontal distances (sorted)
-            vector<int> col;
-            for (auto& j : i.second) {  // Iterate over levels (sorted)
-                sort(j.second.begin(), j.second.end());  // Sort nodes at same position
-                col.insert(col.end(), j.second.begin(), j.second.end());  
+
+        vector<vector<int>> ans;
+        for(auto p: nodes){
+            vector<int> level;
+            for(auto q: p.second){
+                level.insert(level.end(), q.second.begin(), q.second.end());
             }
-            ans.push_back(col);
+            ans.push_back(level);
         }
         return ans;
     }
