@@ -11,31 +11,23 @@
  */
 class Solution {
 public:
-    bool isSame(TreeNode* p,TreeNode* q){
-        if(p==NULL && q==NULL){
+    bool solve(TreeNode* p, TreeNode* q){
+        if(p == NULL && q == NULL)
             return true;
-        }
-        if(p!=NULL && q==NULL){
+        
+        if(p == NULL || q == NULL)
             return false;
-        }
-        if(p==NULL && q!=NULL){
-            return NULL;
-        }
-
-        bool left=isSame(p->left,q->right);
-        bool right=isSame(p->right,q->left);
-        bool value=p->val==q->val;
-
-        if(left && right && value){
-            return true;
-        }
-        else{
+        
+        if(p->val != q->val)
             return false;
-        }
+        
+        return solve(p->left, q->right) && solve(p->right, q->left);
     }
+
     bool isSymmetric(TreeNode* root) {
-        TreeNode* p=root->left;
-        TreeNode* q=root->right;
-        return isSame(p,q);
+        if(root == NULL)
+            return true;
+        
+        return solve(root->left, root->right);
     }
 };
