@@ -12,7 +12,7 @@
 class Solution {
 public:
     TreeNode* makeTree(vector<int> &preorder, int preStart, int preEnd, vector<int> &inorder, int inStart, int inEnd,
-    map<int, int> inMap){
+    map<int, int> &inMap){
         if(preStart > preEnd || inStart > inEnd)
             return NULL;
         
