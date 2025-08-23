@@ -83,7 +83,6 @@ public:
         TreeNode* targetNode=createParentMapping(root,start,nodeToParent);
 
         int ans=infectTree(targetNode,nodeToParent);
-
         return ans;
     }
 };
