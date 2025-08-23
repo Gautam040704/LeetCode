@@ -11,36 +11,30 @@
  */
 class Solution {
 public:
-    void createMapping(vector<int>& inorder,map<int,int> &nodeToIndex,int n){
-        for(int i=0;i<n;i++){
-            nodeToIndex[inorder[i]]=i;
-        }
-    }
-
-    TreeNode* solve(vector<int>& preorder, vector<int>& inorder,int &index,int inorderStart,int inorderEnd,int n,map<int,int> &nodeToIndex){
-        //base case
-        if(index>=n || inorderStart>inorderEnd){
+    TreeNode* makeTree(vector<int> &preorder, int preStart, int preEnd, vector<int> &inorder, int inStart, int inEnd,
+    map<int, int> inMap){
+        if(preStart > preEnd || inStart > inEnd)
             return NULL;
-        }
         
-        int element=preorder[index++];
-        TreeNode* root=new TreeNode(element);
-        int position = nodeToIndex[element];
+        TreeNode* root = new TreeNode(preorder[preStart]);
 
-        //recursive calls
-        root->left=solve(preorder,inorder,index,inorderStart,position-1,n,nodeToIndex);
-        root->right=solve(preorder,inorder,index,position+1,inorderEnd,n,nodeToIndex);
+        int inRoot = inMap[root->val];
+        int numLeft = inRoot - inStart;
+
+        root->left = makeTree(preorder, preStart + 1, preStart + numLeft, inorder, inStart, inRoot - 1, inMap);
+        root->right = makeTree(preorder, preStart + numLeft + 1, preEnd, inorder, inRoot + 1, inEnd, inMap);
 
         return root;
     }
-    TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
-        int preOrderIndex=0;
-        map<int,int> nodeToIndex;
-        int n = inorder.size();
-        //create nodes to index mapping
-        createMapping(inorder,nodeToIndex,n);
 
-        TreeNode* ans = solve(preorder,inorder,preOrderIndex,0,n-1,n,nodeToIndex);
-        return ans;
+    TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
+        map<int, int> inMap;
+
+        for(int i=0;i<inorder.size();i++){
+            inMap[inorder[i]] = i;
+        }
+
+        TreeNode* root = makeTree(preorder, 0, preorder.size() - 1, inorder, 0, inorder.size() - 1, inMap);
+        return root;
     }
 };
