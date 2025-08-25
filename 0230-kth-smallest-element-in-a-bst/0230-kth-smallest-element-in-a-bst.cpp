@@ -11,29 +11,18 @@
  */
 class Solution {
 public:
-    int solve(TreeNode* root,int &i,int k){
-        if(root==NULL){
-            return -1;
-        }
-
-        //L
-        int left=solve(root->left,i,k);
-        if(left!=-1){
-            return left;
-        }
-
-        //N
-        i++;
-        if(i==k){
-            return root->val;
-        }
-
-        //R
-        return solve(root->right,i,k);
+    void inorder(TreeNode* root, vector<int> &in){
+        if(root == NULL)
+            return;
+        
+        inorder(root->left, in);
+        in.push_back(root->val);
+        inorder(root->right, in);
     }
+
     int kthSmallest(TreeNode* root, int k) {
-        int i=0;
-        int ans=solve(root,i,k);
-        return ans;
+        vector<int> in;
+        inorder(root, in);
+        return in[k-1];
     }
 };
