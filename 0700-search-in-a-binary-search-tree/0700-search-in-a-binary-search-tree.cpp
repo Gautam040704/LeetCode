@@ -12,33 +12,8 @@
 class Solution {
 public:
     TreeNode* searchBST(TreeNode* root, int val) {
-        //recursie approach
-        // if(root==NULL)
-        //     return NULL;
-        
-        // if(root->val==val)
-        //     return root;
-        
-        // if(val>root->val){
-        //     return searchBST(root->right,val);
-        // }
-        // else{
-        //     return searchBST(root->left,val);
-        // }
-
-        //iterative approach
-        TreeNode* temp=root;
-        while(temp!=NULL){
-            if(temp->val==val){
-                return temp;
-            }
-            if(root->val>val){
-                temp=temp->left;
-            }
-            else{
-                temp=temp->right;
-            }
-        }
-        return NULL;
+        while(root != NULL && root->val != val)
+            root = val < root->val ? root->left : root->right;
+        return root;
     }
 };
