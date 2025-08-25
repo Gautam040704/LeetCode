@@ -20,9 +20,27 @@ public:
         inorder(root->right, in);
     }
 
+    void solve(TreeNode* root, int &cnt, int k, int &element){
+        if(root == NULL || cnt >= k)
+            return;
+
+        solve(root->left, cnt, k, element);
+        cnt++;
+        if(cnt == k){
+            element = root->val;
+            return;
+        }
+        solve(root->right, cnt, k, element);
+    }
+
     int kthSmallest(TreeNode* root, int k) {
         vector<int> in;
-        inorder(root, in);
-        return in[k-1];
+        // inorder(root, in);
+        // return in[k-1];
+
+        int cnt = 0;
+        int element = -1;
+        solve(root, cnt, k, element);
+        return element;
     }
 };
