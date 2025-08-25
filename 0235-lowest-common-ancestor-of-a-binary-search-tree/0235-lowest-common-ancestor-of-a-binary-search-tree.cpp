@@ -11,30 +11,17 @@
 class Solution {
 public:
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        //recursive approach
-        // if(root==NULL){
-        //     return NULL;
-        // }
-        // if(root->val<p->val && root->val<q->val){
-        //     return lowestCommonAncestor(root->right,p,q);
-        // }
-        // if(root->val>p->val && root->val>q->val){
-        //     return lowestCommonAncestor(root->left,p,q);
-        // }
-        // return root;
+        if(root == NULL || root == p || root == q)
+            return root;
 
-        //iterative approach
-        while(root!=NULL){
-            if(root->val<p->val && root->val<q->val){
-                root=root->right;
-            }
-            else if(root->val>p->val && root->val>q->val){
-                root=root->left;
-            }
-            else{
-                return root;
-            }
-        }
-        return NULL;
+        TreeNode* left = lowestCommonAncestor(root->left, p, q);
+        TreeNode* right = lowestCommonAncestor(root->right, p, q);
+
+        if(left == NULL)
+            return right;
+        else if(right == NULL)
+            return left;
+        else
+            return root;
     }
 };
