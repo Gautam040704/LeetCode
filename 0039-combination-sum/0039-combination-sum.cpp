@@ -1,22 +1,26 @@
 class Solution {
 public:
-    void solve(vector<int>& nums,int next,vector<int> &sol,int target,vector<vector<int>> &ans){
-        if(target==0){
-            ans.push_back(sol);
+    void solve(int index, int sum, vector<int> &output, vector<vector<int>> &ans, vector<int> &can, int target, int n){
+        if(sum == target){
+            ans.push_back(output);
             return;
         }
-        if(next==nums.size() || target-nums[next]<0)
+
+        if(index == n || sum > target)
             return;
-        sol.push_back(nums[next]);
-        solve(nums,next,sol,target-nums[next],ans);
-        sol.pop_back();
-        solve(nums,next+1,sol,target,ans);
+
+        output.push_back(can[index]);
+        solve(index, sum + can[index], output, ans, can, target, n);
+        output.pop_back();
+
+        solve(index + 1, sum, output, ans, can, target, n);
     }
-    vector<vector<int>> combinationSum(vector<int>& nums, int target) {
+
+    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
         vector<vector<int>> ans;
-        sort(nums.begin(),nums.end());
-        vector<int> sol;
-        solve(nums,0,sol,target,ans);
+        vector<int> output;
+        int n = candidates.size();
+        solve(0, 0, output, ans, candidates, target, n);
         return ans;
     }
 };
