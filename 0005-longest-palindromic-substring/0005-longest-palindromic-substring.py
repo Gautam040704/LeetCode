@@ -1,5 +1,6 @@
 class Solution:
-    res = ""
+    def longestPalindrome(self, s: str) -> str:
+        res = ""
         for i in range(len(s)):
             # Odd length palindromes
             tmp = self.expandAroundCenter(s, i, i)
