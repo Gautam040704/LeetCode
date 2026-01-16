@@ -2,14 +2,17 @@ class Solution {
 public:
     double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
         vector<int> v;
-        for(int i:nums1)
-            v.push_back(i);
-        for(int j:nums2)
-            v.push_back(j);
-        sort(v.begin(),v.end());
-        int n = v.size();
-        if(n%2!=0)
-            return v[n/2];
-        return (v[n/2-1]+v[n/2])/2.0; 
+        for(auto it: nums1)
+            v.push_back(it);
+        
+        for(auto it: nums2)
+            v.push_back(it);
+        
+        sort(v.begin(), v.end());
+
+        if(v.size() & 1)
+            return v[v.size() / 2];
+        else
+            return (v[v.size() / 2 - 1] + v[v.size() / 2]) / 2.0;
     }
 };
